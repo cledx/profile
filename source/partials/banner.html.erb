@@ -1,11 +1,29 @@
-<div class="row justify-content-center banner">
-  <div class="col-12 d-flex flex-column justify-content-center align-items-center h-100">
+<div class="banner">
+  <div class="banner__hero">
     <%= image_tag 'my_image.jpg', alt: "profile photo", class: 'avatar-massive' %>
     <h1 class="title-main">Carlos Ledoux</h1>
     <nav class="hero-nav" aria-label="Sections">
-      <a class="btn btn-outline-secondary rounded-pill" href="#about">About</a>
-      <a class="btn btn-outline-secondary rounded-pill" href="#projects">Projects</a>
-      <a class="btn btn-outline-secondary rounded-pill" href="#social">Socials</a>
+      <a class="btn hero-nav__btn rounded-pill" href="#about">About</a>
+      <a class="btn hero-nav__btn rounded-pill" href="#projects">Projects</a>
+      <a class="btn hero-nav__btn rounded-pill" href="#social">Socials</a>
     </nav>
   </div>
+  <aside class="tech-stack" aria-label="Tech stack">
+    <div class="tech-stack__crt">
+      <h2 class="tech-stack__title">My Tech Stack</h2>
+      <ul class="tech-stack__list">
+        <li>Ruby</li>
+        <li>Ruby on Rails</li>
+        <li>PostgreSQL</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>OpenAI</li>
+        <li>Heroku</li>
+        <li>AWS</li>
+        <li>Git</li>
+      </ul>
+    </div>
+  </aside>
 </div>

@@ -4,8 +4,9 @@
   left: 0;
   right: 0;
   z-index: 1030;
-  background: $surface;
-  box-shadow: 0 1px 3px rgba($slate-900, 0.08);
+  background: $gunmetal-700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid $border;
   opacity: 0;
   pointer-events: none;
   transform: translateY(-100%);
@@ -20,7 +21,7 @@
 
 .navbar-lewagon {
   justify-content: space-between;
-  background: $surface;
+  background: $gunmetal-700;
 }
 
 .navbar-lewagon .navbar-collapse {
