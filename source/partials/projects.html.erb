@@ -6,7 +6,7 @@
         <div class="cards">
           <% data.projects.each do |project| %>
             <div class="card-product">
-              <%= image_tag project.image, alt: "project image" %>
+              <%= image_tag random_project_image(project.image), alt: "project image" %>
               <div class="card-product-infos w-100">
                 <div class="d-flex justify-content-between align-items-center">
                   <h2><%= project.name %></h2>

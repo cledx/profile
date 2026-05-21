@@ -31,11 +31,24 @@ page '/*.txt', layout: false
 # Methods defined in the helpers block are available in templates
 # https://middlemanapp.com/basics/helper-methods/
 
-# helpers do
-#   def some_helper
-#     'Helping'
-#   end
-# end
+helpers do
+  PROJECT_IMAGE_EXTENSIONS = %w[.png .jpg .jpeg .gif .webp].freeze
+
+  def random_project_image(folder)
+    folder_path = File.join(app.root, "source", "images", folder)
+    return "projects/placeholder.png" unless File.directory?(folder_path)
+
+    images = Dir.children(folder_path).filter_map do |name|
+      path = File.join(folder_path, name)
+      next unless File.file?(path)
+      next unless PROJECT_IMAGE_EXTENSIONS.include?(File.extname(name).downcase)
+
+      File.join(folder, name)
+    end
+
+    images.sample || "projects/placeholder.png"
+  end
+end
 
 # Build-specific configuration
 # https://middlemanapp.com/advanced/configuration/#environment-specific-settings
