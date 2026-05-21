@@ -1,11 +1,22 @@
-// Define variables for your color scheme
+// Slate grey palette (Tailwind slate)
 
-// For example:
-$red: #FD1015;
-$blue: #0D6EFD;
+$slate-50:  #f8fafc;
+$slate-100: #f1f5f9;
+$slate-200: #e2e8f0;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-800: #1e293b;
+$slate-900: #0f172a;
+
+// Semantic aliases
+$dark-gray:  $slate-800;
+$gray:       $slate-500;
+$light-gray: $slate-100;
+$surface:    $slate-50;
+
+// Accent colors (unchanged)
+$red:    #FD1015;
+$blue:   #0D6EFD;
 $yellow: #FFC65A;
 $orange: #E67E22;
-$green: #1EDD88;
-$dark-gray: #0E0000;
-$gray: #868686;
-$light-gray: #F4F4F4;
+$green:  #1EDD88;
