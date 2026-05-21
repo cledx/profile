@@ -46,12 +46,20 @@ helpers do
       File.join(folder, name)
     end
 
-    images.sort!
+    images.sort_by! do |img|
+      name = File.basename(img)
+      placeholder = name.match?(/\A1\.(png|jpe?g|gif|webp)\z/i)
+      [placeholder ? 1 : 0, name.downcase]
+    end
     images.empty? ? ["projects/placeholder.png"] : images
   end
 
+  def project_image_url(relative_path)
+    "/images/#{relative_path.split('/').map { |segment| ::Rack::Utils.escape_path(segment) }.join('/')}"
+  end
+
   def preview_project_image(folder)
-    project_images(folder).first
+    project_image_url(project_images(folder).first)
   end
 
   def projects_modal_data
@@ -62,7 +70,7 @@ helpers do
         github: project.github,
         url: project.url,
         online: project.online?,
-        images: project_images(project.image).map { |img| image_path(img) }
+        images: project_images(project.image).map { |img| project_image_url(img) }
       }
     end
   end
