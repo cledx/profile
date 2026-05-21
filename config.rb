@@ -34,9 +34,9 @@ page '/*.txt', layout: false
 helpers do
   PROJECT_IMAGE_EXTENSIONS = %w[.png .jpg .jpeg .gif .webp].freeze
 
-  def random_project_image(folder)
+  def project_images(folder)
     folder_path = File.join(app.root, "source", "images", folder)
-    return "projects/placeholder.png" unless File.directory?(folder_path)
+    return ["projects/placeholder.png"] unless File.directory?(folder_path)
 
     images = Dir.children(folder_path).filter_map do |name|
       path = File.join(folder_path, name)
@@ -46,7 +46,25 @@ helpers do
       File.join(folder, name)
     end
 
-    images.sample || "projects/placeholder.png"
+    images.sort!
+    images.empty? ? ["projects/placeholder.png"] : images
+  end
+
+  def preview_project_image(folder)
+    project_images(folder).first
+  end
+
+  def projects_modal_data
+    data.projects.map do |project|
+      {
+        name: project.name,
+        description: project.description,
+        github: project.github,
+        url: project.url,
+        online: project.online?,
+        images: project_images(project.image).map { |img| image_path(img) }
+      }
+    end
   end
 end
 

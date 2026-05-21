@@ -4,30 +4,48 @@
       <div id="projects">
         <h2> Projects</h2>
         <div class="projects-grid">
-          <% data.projects.each do |project| %>
-            <article class="project-crt">
-              <div class="project-crt__screen">
-                <%= image_tag random_project_image(project.image), alt: "#{project.name} screenshot", class: "project-crt__shot" %>
-              </div>
-              <%= image_tag "crt_cut.png", alt: "", class: "project-crt__frame", role: "presentation" %>
-              <div class="project-crt__meta">
-                <h3 class="project-crt__title"><%= project.name %></h3>
-                <div class="project-crt__links">
-                  <a href="<%= project.github %>" class="project-crt__link" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github" aria-hidden="true"></i>
-                    <span class="visually-hidden">GitHub</span>
-                  </a>
-                  <% if project.online? %>
-                    <a href="<%= project.url %>" class="project-crt__link" target="_blank" rel="noopener noreferrer">
-                      <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                      <span class="visually-hidden">Live site</span>
-                    </a>
-                  <% end %>
+          <% data.projects.each_with_index do |project, index| %>
+            <article class="project-item">
+              <h3 class="project-item__title"><%= project.name %></h3>
+              <button
+                type="button"
+                class="project-crt project-crt-trigger"
+                data-project-index="<%= index %>"
+                aria-label="View <%= project.name %> details"
+              >
+                <div class="project-crt__screen">
+                  <%= image_tag preview_project_image(project.image), alt: "#{project.name} screenshot", class: "project-crt__shot" %>
                 </div>
-              </div>
+                <%= image_tag "crt_cut.png", alt: "", class: "project-crt__frame", role: "presentation" %>
+              </button>
             </article>
           <% end %>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="projects-data" type="application/json"><%= projects_modal_data.to_json %></script>
+
+<div class="modal fade project-modal" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content project-modal__dialog">
+      <button type="button" class="project-modal__close" data-bs-dismiss="modal" aria-label="Close">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <div class="project-modal__layout">
+        <div class="project-modal__gallery">
+          <div class="project-modal__main-wrap">
+            <img class="project-modal__main" id="projectModalMain" src="" alt="">
+          </div>
+          <div class="project-modal__thumbs" id="projectModalThumbs" role="list"></div>
+        </div>
+        <aside class="project-modal__panel" aria-labelledby="projectModalTitle">
+          <h2 class="project-modal__title" id="projectModalTitle"></h2>
+          <p class="project-modal__description" id="projectModalDescription"></p>
+          <div class="project-modal__links" id="projectModalLinks"></div>
+        </aside>
       </div>
     </div>
   </div>

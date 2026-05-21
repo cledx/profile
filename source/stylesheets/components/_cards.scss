@@ -1,7 +1,25 @@
 .projects-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.5rem;
+  justify-items: center;
+}
+
+.project-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 2340px;
+
+  &__title {
+    margin: 0 0 0.65rem;
+    text-align: center;
+    font-size: clamp(0.95rem, 2vw, 1.25rem);
+    font-weight: 700;
+    color: $gunmetal-100;
+    line-height: 1.2;
+  }
 }
 
 .project-crt {
@@ -9,7 +27,21 @@
   width: 100%;
   aspect-ratio: 1197 / 1040;
   overflow: hidden;
+  padding: 0;
+  border: none;
   background: transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+
+  &:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gunmetal-300;
+    outline-offset: 4px;
+  }
 
   &__screen {
     position: absolute;
@@ -40,70 +72,25 @@
     display: block;
   }
 
-  &__meta {
-    position: absolute;
-    left: 10.7769%;
-    bottom: 18%;
-    width: 61.4035%;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0 0.35rem;
-    pointer-events: none;
-  }
-
-  &__title {
-    margin: 0;
-    font-size: clamp(0.7rem, 1.6vw, 0.95rem);
-    font-weight: 700;
-    color: $gunmetal-100;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  &__links {
-    display: flex;
-    gap: 0.5rem;
-    flex-shrink: 0;
-    pointer-events: auto;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-
-  &__link {
-    color: $gunmetal-100;
-    text-decoration: none;
-    font-size: clamp(0.85rem, 2vw, 1.1rem);
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-    transition: color 0.2s ease;
-
-    &:hover {
-      color: $gunmetal-50;
-    }
-  }
-
-  &:hover &__links,
-  &:focus-within &__links {
-    opacity: 1;
-  }
-}
-
-@media (min-width: 100px) and (max-width: 767px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .project-crt__links {
-    opacity: 1;
-  }
 }
 
 @media (min-width: 768px) {
   .projects-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-item {
+    max-width: 2128px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .projects-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .project-item {
+    max-width: 1916px;
   }
 }
