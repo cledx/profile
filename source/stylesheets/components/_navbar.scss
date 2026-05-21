@@ -1,3 +1,23 @@
+.site-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  background: $surface;
+  box-shadow: 0 1px 3px rgba($slate-900, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+
+  &.site-navbar--visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
 .navbar-lewagon {
   justify-content: space-between;
   background: $surface;

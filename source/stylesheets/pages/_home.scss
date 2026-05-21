@@ -1,1 +1,6 @@
-// Specific CSS for your home-page
+// Offset anchor scroll so section titles clear the fixed navbar
+#about,
+#projects,
+#social {
+  scroll-margin-top: 64px;
+}
