@@ -1,3 +1,10 @@
+- name: Otaku Mandado
+  description: Otaku Mandado is a full-stack e-commerce app for otaku buyers in Mexico. It combines timed “mandado” drops (limited windows with server-driven countdown phases) with an always-on shop, reservation-style ordering, and admin tools to run sales and fulfillment. Admins upload product photos to Cloudinary; Claude vision fills in names, brands, and Spanish descriptions, while prices are entered in JPY and shown in MXN via live exchange rates.
+  image: projects/otaku
+  url: https://www.github.com/cledx/otaku_mandado
+  github: https://www.github.com/cledx/otaku_mandado
+  online: false
+
 - name: Forkcast
   description: Forkcast is a meal planning web app designed to make weekly cooking simple and stress-free. Users save their ingredient preferences and dietary restrictions, create weekly meals based on portions, and generate shopping lists automatically. Whether you're cooking for one or feeding a family, Forkcast helps you spend less time deciding what to eat and more time enjoying it. Built with Ruby on Rails using Hotwire, AJAX, SweetAlert modals, and Sortable. It's a fast, modern, and easy-to-use tool for everyday meal prep.
   image: projects/forkcast
