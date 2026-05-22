@@ -4,9 +4,9 @@
   left: 0;
   right: 0;
   z-index: 1030;
-  background: $gunmetal-700;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  border-bottom: 1px solid $border;
+  background: $cli-bg;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid rgba($crt-green, 0.25);
   opacity: 0;
   pointer-events: none;
   transform: translateY(-100%);
@@ -21,7 +21,7 @@
 
 .navbar-lewagon {
   justify-content: space-between;
-  background: $gunmetal-700;
+  background: $cli-bg;
 }
 
 .navbar-lewagon .navbar-collapse {
@@ -30,4 +30,12 @@
 
 .navbar-lewagon .navbar-brand img {
   width: 40px;
+}
+
+.site-navbar.navbar-dark {
+  --bs-navbar-color: #{$crt-green};
+  --bs-navbar-hover-color: #{rgba($crt-green, 0.75)};
+  --bs-navbar-active-color: #{$crt-green};
+  --bs-navbar-brand-color: #{$crt-green};
+  --bs-navbar-brand-hover-color: #{rgba($crt-green, 0.75)};
 }

@@ -1,0 +1,21 @@
+// Full-viewport CRT scanline overlay (see also $crt-scanline-opacity in config/_colors.scss)
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, $crt-scanline-opacity) 2px,
+    rgba(0, 0, 0, $crt-scanline-opacity) 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    display: none;
+  }
+}

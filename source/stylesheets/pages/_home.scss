@@ -4,3 +4,17 @@
 #social {
   scroll-margin-top: 64px;
 }
+
+// Main page CRT text (popup modal keeps its own panel/close styles)
+.container > .banner,
+.container #about,
+.container #projects,
+.container #social,
+.site-navbar {
+  color: $crt-green;
+  text-shadow: $crt-glow;
+
+  h1, h2, h3, h4, p {
+    color: inherit;
+  }
+}
