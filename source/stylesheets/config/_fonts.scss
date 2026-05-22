@@ -1,5 +1,5 @@
-// Import Google fonts
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+// VT323 is loaded via <link> in layout.erb (not @import here — Firefox
+// Tracking Protection can block CSS @import and stall the whole stylesheet).
 
 // Define fonts for body and headers
 $body-font: "VT323", "Courier New", "Courier", monospace;
