@@ -69,6 +69,7 @@ helpers do
         description: project.description,
         github: project.github,
         url: project.url,
+        link_label: project.link_label,
         online: project.online?,
         images: project_images(project.image).map { |img| project_image_url(img) }
       }

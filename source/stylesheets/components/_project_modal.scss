@@ -158,6 +158,22 @@ body.modal-open .modal-backdrop.show {
       opacity: 0.8;
       color: $crt-green;
     }
+
+    &--labeled {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.9rem;
+      border: 1px solid $crt-green;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      &:hover {
+        background: rgba($crt-green, 0.12);
+        opacity: 1;
+      }
+    }
   }
 }
 

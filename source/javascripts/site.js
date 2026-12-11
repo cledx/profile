@@ -59,21 +59,31 @@ function initProjectModal() {
     });
 
     linksEl.innerHTML = "";
-    const githubLink = document.createElement("a");
-    githubLink.href = project.github;
-    githubLink.className = "project-modal__link";
-    githubLink.target = "_blank";
-    githubLink.rel = "noopener noreferrer";
-    githubLink.innerHTML = '<i class="fa-brands fa-github" aria-hidden="true"></i><span class="visually-hidden">GitHub</span>';
-    linksEl.appendChild(githubLink);
+    if (project.github) {
+      const githubLink = document.createElement("a");
+      githubLink.href = project.github;
+      githubLink.className = "project-modal__link";
+      githubLink.target = "_blank";
+      githubLink.rel = "noopener noreferrer";
+      githubLink.innerHTML = '<i class="fa-brands fa-github" aria-hidden="true"></i><span class="visually-hidden">GitHub</span>';
+      linksEl.appendChild(githubLink);
+    }
 
     if (project.online) {
       const siteLink = document.createElement("a");
       siteLink.href = project.url;
-      siteLink.className = "project-modal__link";
       siteLink.target = "_blank";
       siteLink.rel = "noopener noreferrer";
-      siteLink.innerHTML = '<i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden">Live site</span>';
+      if (project.link_label) {
+        siteLink.className = "project-modal__link project-modal__link--labeled";
+        siteLink.innerHTML = '<i class="fas fa-sign-in-alt" aria-hidden="true"></i>';
+        const label = document.createElement("span");
+        label.textContent = project.link_label;
+        siteLink.appendChild(label);
+      } else {
+        siteLink.className = "project-modal__link";
+        siteLink.innerHTML = '<i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden">Live site</span>';
+      }
       linksEl.appendChild(siteLink);
     }
   };

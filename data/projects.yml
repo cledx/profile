@@ -1,3 +1,10 @@
+- name: Colony Playtest
+  description: Colony Playtest is a multiplayer server for remote playtests of my colony-building board game. Human testers and AI players share one table, each tester in their own browser. A Node server runs the game engine and is the single source of truth; play happens live over WebSockets. Testers can reconnect mid-game, the Owner can hand any seat to the AI, and everyone runs their Production phase at the same time. The Owner sets up the lobby, manages tester accounts (AWS Cognito), and reviews sortable play logs stored in S3. Every push runs the seeded-game regression tests and deploys itself.
+  image: projects/colony
+  url: https://colony.cledoux.org
+  link_label: Log in
+  online: true
+
 - name: Otaku Mandado
   description: Otaku Mandado is a full-stack e-commerce app for otaku buyers in Mexico. It combines timed “mandado” drops (limited windows with server-driven countdown phases) with an always-on shop, reservation-style ordering, and admin tools to run sales and fulfillment. Admins upload product photos to Cloudinary; Claude vision fills in names, brands, and Spanish descriptions, while prices are entered in JPY and shown in MXN via live exchange rates.
   image: projects/otaku
