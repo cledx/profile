@@ -3,16 +3,16 @@
     <div id="social">
       <div class="d-flex justify-content-center flex-wrap">
         <div class="button-social d-flex flex-column justify-content-center align-items-center">
-          <i class="fa-solid fa-envelope"></i>
-          <%= mail_to "carlosledoux@gmail.com", "", class: 'button-social-link' %>
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <%= mail_to "carlosledoux@gmail.com", "", class: 'button-social-link', "aria-label": "Email" %>
         </div>
         <div class="button-social d-flex flex-column justify-content-center align-items-center">
-          <i class="fa-brands fa-github"></i>
-          <%= link_to "", "https://github.com/cledx", target: '_blank', class: 'button-social-link' %>
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <%= link_to "", "https://github.com/cledx", target: '_blank', rel: 'noopener noreferrer', class: 'button-social-link', "aria-label": "GitHub" %>
         </div>
         <div class="button-social d-flex flex-column justify-content-center align-items-center">
-          <i class="fa-brands fa-linkedin"></i>
-          <%= link_to "", "https://www.linkedin.com/in/carlos-ledoux/", target: '_blank', class: 'button-social-link' %>
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          <%= link_to "", "https://www.linkedin.com/in/carlos-ledoux/", target: '_blank', rel: 'noopener noreferrer', class: 'button-social-link', "aria-label": "LinkedIn" %>
         </div>
       </div>
     </div>

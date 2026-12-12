@@ -7,7 +7,11 @@
   border-radius: 50%;
 }
 .avatar-massive {
-  width: 448px;
+  width: 400px;
+  max-width: 80vw;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
   border-radius: 50%;
 }
 .avatar-bordered {

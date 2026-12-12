@@ -14,9 +14,9 @@
                 aria-label="View <%= project.name %> details"
               >
                 <div class="project-crt__screen">
-                  <%= image_tag preview_project_image(project.image), alt: "#{project.name} screenshot", class: "project-crt__shot" %>
+                  <%= image_tag preview_project_image(project.image), alt: "#{project.name} screenshot", class: "project-crt__shot", loading: "lazy", decoding: "async" %>
                 </div>
-                <%= image_tag "crt_cut.png", alt: "", class: "project-crt__frame", role: "presentation" %>
+                <%= image_tag "crt_cut.webp", alt: "", class: "project-crt__frame", role: "presentation", loading: "lazy", decoding: "async" %>
               </button>
             </article>
           <% end %>
