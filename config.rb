@@ -67,6 +67,8 @@ helpers do
       {
         name: project.name,
         description: project.description,
+        highlights: project.highlights.to_a,
+        tags: project.tags.to_a,
         github: project.github,
         url: project.url,
         link_label: project.link_label,

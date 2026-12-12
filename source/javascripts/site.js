@@ -27,11 +27,20 @@ function initProjectModal() {
   const thumbsEl = document.getElementById("projectModalThumbs");
   const titleEl = document.getElementById("projectModalTitle");
   const descriptionEl = document.getElementById("projectModalDescription");
+  const highlightsEl = document.getElementById("projectModalHighlights");
   const linksEl = document.getElementById("projectModalLinks");
 
   const openProject = (project) => {
     titleEl.textContent = project.name;
     descriptionEl.textContent = project.description;
+
+    highlightsEl.innerHTML = "";
+    (project.highlights || []).forEach((text) => {
+      const item = document.createElement("li");
+      item.textContent = text;
+      highlightsEl.appendChild(item);
+    });
+    highlightsEl.hidden = !highlightsEl.children.length;
 
     const images = project.images.length ? project.images : [];
     const firstSrc = images[0] || "";

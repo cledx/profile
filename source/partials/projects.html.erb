@@ -18,6 +18,16 @@
                 </div>
                 <%= image_tag "crt_cut.webp", alt: "", class: "project-crt__frame", role: "presentation", loading: "lazy", decoding: "async" %>
               </button>
+              <% if project.tagline %>
+                <p class="project-item__tagline"><%= project.tagline %></p>
+              <% end %>
+              <% if project.tags %>
+                <ul class="project-item__tags" aria-label="Built with">
+                  <% project.tags.each do |tag| %>
+                    <li><%= tag %></li>
+                  <% end %>
+                </ul>
+              <% end %>
             </article>
           <% end %>
         </div>
@@ -43,7 +53,10 @@
         </div>
         <aside class="project-modal__panel" aria-labelledby="projectModalTitle">
           <h2 class="project-modal__title" id="projectModalTitle"></h2>
-          <p class="project-modal__description" id="projectModalDescription"></p>
+          <div class="project-modal__body">
+            <p class="project-modal__description" id="projectModalDescription"></p>
+            <ul class="project-modal__highlights" id="projectModalHighlights"></ul>
+          </div>
           <div class="project-modal__links" id="projectModalLinks"></div>
         </aside>
       </div>

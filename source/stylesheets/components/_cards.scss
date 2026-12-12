@@ -12,6 +12,33 @@
   width: 100%;
   max-width: 2340px;
 
+  &__tagline {
+    max-width: 30ch;
+    margin: 0.5rem 0 0.4rem;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: none;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-shadow: none;
+
+    li {
+      padding: 0 0.45rem;
+      border: 1px solid rgba($crt-green, 0.55);
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+  }
+
   &__title {
     margin: 0 0 0.65rem;
     text-align: center;
