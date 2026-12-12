@@ -47,7 +47,10 @@
       <div class="project-modal__layout">
         <div class="project-modal__gallery">
           <div class="project-modal__main-wrap">
-            <img class="project-modal__main" id="projectModalMain" src="" alt="">
+            <button type="button" class="project-modal__zoom" id="projectModalZoom" aria-label="View screenshot full size">
+              <img class="project-modal__main" id="projectModalMain" alt="">
+              <span class="project-modal__zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i> Full size</span>
+            </button>
           </div>
           <div class="project-modal__thumbs" id="projectModalThumbs" role="list"></div>
         </div>
@@ -61,5 +64,21 @@
         </aside>
       </div>
     </div>
+  </div>
+
+  <div class="lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-label="Screenshot, full size" hidden>
+    <button type="button" class="lightbox__close" aria-label="Close full-size view">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Previous screenshot">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <div class="lightbox__stage">
+      <img class="lightbox__img" id="projectLightboxImg" alt="">
+    </div>
+    <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Next screenshot">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    <p class="lightbox__count" id="projectLightboxCount" aria-live="polite"></p>
   </div>
 </div>

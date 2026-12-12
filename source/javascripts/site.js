@@ -29,6 +29,72 @@ function initProjectModal() {
   const descriptionEl = document.getElementById("projectModalDescription");
   const highlightsEl = document.getElementById("projectModalHighlights");
   const linksEl = document.getElementById("projectModalLinks");
+  const zoomBtn = document.getElementById("projectModalZoom");
+  const lightbox = document.getElementById("projectLightbox");
+  const lightboxImg = document.getElementById("projectLightboxImg");
+  const lightboxCount = document.getElementById("projectLightboxCount");
+
+  let images = [];
+  let imageAlt = "";
+  let current = 0;
+
+  const showImage = (index) => {
+    if (!images.length) {
+      mainImg.removeAttribute("src");
+      return;
+    }
+    current = (index + images.length) % images.length;
+    mainImg.src = images[current];
+    thumbsEl.querySelectorAll(".project-modal__thumb").forEach((t, i) => {
+      t.classList.toggle("is-active", i === current);
+    });
+    if (!lightbox.hidden) {
+      lightboxImg.src = images[current];
+      lightboxImg.alt = `${imageAlt} ${current + 1} of ${images.length}`;
+      lightboxCount.textContent = `${current + 1} / ${images.length}`;
+    }
+  };
+
+  // Full-size view: the screenshot without the CRT scanlines (hidden via body.lightbox-open).
+  const openLightbox = () => {
+    if (!images.length) return;
+    lightbox.hidden = false;
+    lightbox.classList.toggle("is-single", images.length < 2);
+    document.body.classList.add("lightbox-open");
+    showImage(current);
+    lightbox.querySelector(".lightbox__close").focus();
+  };
+
+  const closeLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.classList.remove("lightbox-open");
+    zoomBtn.focus();
+  };
+
+  zoomBtn.addEventListener("click", openLightbox);
+  lightbox.querySelector(".lightbox__close").addEventListener("click", closeLightbox);
+  lightbox.querySelector(".lightbox__nav--prev").addEventListener("click", () => showImage(current - 1));
+  lightbox.querySelector(".lightbox__nav--next").addEventListener("click", () => showImage(current + 1));
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox || event.target.classList.contains("lightbox__stage")) closeLightbox();
+  });
+
+  // Capture phase, so Escape closes only the full-size view and not the Bootstrap modal under it.
+  document.addEventListener("keydown", (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      event.preventDefault();
+      closeLightbox();
+    } else if (event.key === "ArrowLeft") {
+      showImage(current - 1);
+    } else if (event.key === "ArrowRight") {
+      showImage(current + 1);
+    }
+  }, true);
+
+  modalEl.addEventListener("hidden.bs.modal", closeLightbox);
 
   const openProject = (project) => {
     titleEl.textContent = project.name;
@@ -42,30 +108,22 @@ function initProjectModal() {
     });
     highlightsEl.hidden = !highlightsEl.children.length;
 
-    const images = project.images.length ? project.images : [];
-    const firstSrc = images[0] || "";
-    mainImg.src = firstSrc;
-    mainImg.alt = `${project.name} screenshot`;
+    images = project.images.length ? project.images : [];
+    imageAlt = `${project.name} screenshot`;
+    mainImg.alt = imageAlt;
 
     thumbsEl.innerHTML = "";
     images.forEach((src, index) => {
       const thumb = document.createElement("button");
       thumb.type = "button";
-      thumb.className = `project-modal__thumb${index === 0 ? " is-active" : ""}`;
+      thumb.className = "project-modal__thumb";
       thumb.setAttribute("role", "listitem");
       thumb.setAttribute("aria-label", `Screenshot ${index + 1}`);
       thumb.innerHTML = `<img src="${src}" alt="">`;
-
-      thumb.addEventListener("click", () => {
-        mainImg.src = src;
-        thumbsEl.querySelectorAll(".project-modal__thumb").forEach((t) => {
-          t.classList.remove("is-active");
-        });
-        thumb.classList.add("is-active");
-      });
-
+      thumb.addEventListener("click", () => showImage(index));
       thumbsEl.appendChild(thumb);
     });
+    showImage(0);
 
     linksEl.innerHTML = "";
     if (project.github) {

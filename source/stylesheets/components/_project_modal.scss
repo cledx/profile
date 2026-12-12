@@ -62,6 +62,41 @@ body.modal-open .modal-backdrop.show {
     background: rgba(0, 0, 0, 0.35);
   }
 
+  &__zoom {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+
+    &:hover .project-modal__zoom-hint,
+    &:focus-visible .project-modal__zoom-hint {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $crt-green;
+      outline-offset: -2px;
+    }
+  }
+
+  &__zoom-hint {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid $crt-green;
+    background: rgba($cli-bg, 0.85);
+    color: $crt-green;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    transition: opacity 0.2s ease;
+  }
+
   &__main {
     display: block;
     width: 100%;
@@ -218,6 +253,123 @@ body.modal-open .modal-backdrop.show {
 
     &__panel {
       min-height: 0;
+    }
+  }
+}
+
+// Full-size screenshot view, opened from the project modal's main image.
+// The CRT scanlines (body::after) are switched off while it is open.
+body.lightbox-open::after {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3.5rem 0.75rem 2.75rem;
+  background: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 0;
+  }
+
+  &__img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 6.25rem);
+    object-fit: contain;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+    cursor: default;
+  }
+
+  &__close,
+  &__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgba($gunmetal-100, 0.3);
+    border-radius: 50%;
+    background: rgba($gunmetal-800, 0.85);
+    color: $gunmetal-50;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba($gunmetal-600, 0.95);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $crt-green;
+      outline-offset: 2px;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  &.is-single &__nav,
+  &.is-single &__count {
+    visibility: hidden;
+  }
+
+  &__count {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+    color: $gunmetal-200;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lightbox {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 3.5rem 0.5rem 4rem;
+
+    &__img {
+      max-height: calc(100vh - 7.5rem);
+    }
+
+    &__nav {
+      position: absolute;
+      bottom: 0.5rem;
+    }
+
+    &__nav--prev {
+      left: 0.75rem;
+    }
+
+    &__nav--next {
+      right: 0.75rem;
+    }
+
+    &__count {
+      bottom: 1.25rem;
     }
   }
 }
