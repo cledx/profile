@@ -1,14 +1,21 @@
 - name: Colony Playtest
   tagline: Live multiplayer playtests of my board game, humans and AI at one table
   tags: [Node.js, WebSockets, AWS Cognito, S3]
-  description: A multiplayer server for remote playtests of the colony-building board game I'm designing. Testers play from their own browsers against each other and AI opponents, and I review every game afterwards.
+  description: A multiplayer server for remote playtests of the colony-building board game I'm designing. Testers play from their own browsers against each other and AI opponents, and I review every game afterwards. Anyone can try a two-round demo against the AI, right in the browser with no account.
   highlights:
     - The Node server runs the game engine and holds the only copy of the game; browsers send moves over WebSockets and get back only what their seat may see.
     - Testers can drop out and reconnect mid-game, and I can hand any seat to the AI in one click.
     - Logins and roles run on AWS Cognito and play logs are stored in S3. Every push runs seeded-game regression tests and deploys itself.
   image: projects/colony
   url: https://colony.cledoux.org
-  link_label: Log in
+  links:
+    - label: Try the demo
+      url: https://colony.cledoux.org/demo
+      icon: fas fa-play
+      primary: true
+    - label: Tester log in
+      url: https://colony.cledoux.org
+      icon: fas fa-sign-in-alt
   online: true
 
 - name: Otaku Mandado

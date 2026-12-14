@@ -71,7 +71,9 @@ helpers do
         tags: project.tags.to_a,
         github: project.github,
         url: project.url,
-        link_label: project.link_label,
+        links: project.links.to_a.map { |link|
+          {label: link.label, url: link.url, icon: link.icon, primary: link.primary == true}
+        },
         online: project.online?,
         images: project_images(project.image).map { |img| project_image_url(img) }
       }

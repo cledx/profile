@@ -136,21 +136,32 @@ function initProjectModal() {
       linksEl.appendChild(githubLink);
     }
 
-    if (project.online) {
+    if (project.online && project.links && project.links.length) {
+      // Labeled buttons (e.g. "Try the demo", "Tester log in"), in the order listed in projects.yml.
+      project.links.forEach((link) => {
+        const button = document.createElement("a");
+        button.href = link.url;
+        button.target = "_blank";
+        button.rel = "noopener noreferrer";
+        button.className = `project-modal__link project-modal__link--labeled${link.primary ? " is-primary" : ""}`;
+        if (link.icon) {
+          const icon = document.createElement("i");
+          icon.className = link.icon;
+          icon.setAttribute("aria-hidden", "true");
+          button.appendChild(icon);
+        }
+        const label = document.createElement("span");
+        label.textContent = link.label;
+        button.appendChild(label);
+        linksEl.appendChild(button);
+      });
+    } else if (project.online) {
       const siteLink = document.createElement("a");
       siteLink.href = project.url;
       siteLink.target = "_blank";
       siteLink.rel = "noopener noreferrer";
-      if (project.link_label) {
-        siteLink.className = "project-modal__link project-modal__link--labeled";
-        siteLink.innerHTML = '<i class="fas fa-sign-in-alt" aria-hidden="true"></i>';
-        const label = document.createElement("span");
-        label.textContent = project.link_label;
-        siteLink.appendChild(label);
-      } else {
-        siteLink.className = "project-modal__link";
-        siteLink.innerHTML = '<i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden">Live site</span>';
-      }
+      siteLink.className = "project-modal__link";
+      siteLink.innerHTML = '<i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="visually-hidden">Live site</span>';
       linksEl.appendChild(siteLink);
     }
   };
